@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F5F0E8">
+<title>FoUI Daglig Læring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #F5F0E8;
+    --bg2:       #EDE8DF;
+    --surface:   #FFFFFF;
+    --surface2:  #FAF8F4;
+    --border:    #E0D9CE;
+    --brand:     #3D2B1F;
+    --brand-mid: #6B4A35;
+    --brand-lt:  #C4A882;
+    --accent:    #D97B3A;
+    --accent-lt: #F2E4D4;
+    --eve:       #4A6741;
+    --eve-lt:    #D8E8D4;
+    --text:      #2A1F17;
+    --text-mid:  #6B5C50;
+    --text-muted:#A0907E;
+    --success:   #4A7C59;
+    --danger:    #C0392B;
+    --radius:    18px;
+    --radius-sm: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .app {
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+  }
+
+  /* Header */
+  .header {
+    padding: 52px 20px 0;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .wordmark {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--brand-mid);
+  }
+
+  .time-chip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-mid);
+  }
+
+  .header-title {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    line-height: 1.15;
+    color: var(--brand);
+    margin-bottom: 3px;
+  }
+
+  .header-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    margin: 20px 20px 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 4px;
+    gap: 4px;
+    animation: fadeUp 0.4s 0.06s ease both;
+  }
+
+  .tab {
+    flex: 1;
+    padding: 10px 6px;
+    border: none;
+    border-radius: 11px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: none;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .tab.active-m {
+    background: var(--brand);
+    color: #FAF3EA;
+    box-shadow: 0 2px 10px rgba(61,43,31,0.22);
+  }
+
+  .tab.active-e {
+    background: var(--eve);
+    color: #EDF4EC;
+    box-shadow: 0 2px 10px rgba(74,103,65,0.22);
+  }
+
+  /* Pills */
+  .pills {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    padding: 14px 20px 0;
+    animation: fadeUp 0.4s 0.1s ease both;
+  }
+
+  .pill {
+    padding: 6px 13px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    transition: all 0.16s ease;
+    user-select: none;
+  }
+
+  .pill.on-m {
+    background: var(--accent-lt);
+    border-color: var(--brand-lt);
+    color: var(--brand);
+  }
+
+  .pill.on-e {
+    background: var(--eve-lt);
+    border-color: #A8C4A2;
+    color: var(--eve);
+  }
+
+  /* Scroll area */
+  .scroll {
+    flex: 1;
+    padding: 16px 20px 100px;
+    overflow-y: auto;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 10px;
+  }
+
+  .card:nth-child(1) { animation: fadeUp 0.38s ease both; }
+  .card:nth-child(2) { animation: fadeUp 0.38s 0.07s ease both; }
+  .card:nth-child(3) { animation: fadeUp 0.38s 0.13s ease both; }
+  .card:nth-child(4) { animation: fadeUp 0.38s 0.19s ease both; }
+  .card:nth-child(5) { animation: fadeUp 0.38s 0.24s ease both; }
+
+  .eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 7px;
+  }
+
+  .card-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    line-height: 1.3;
+    color: var(--brand);
+    margin-bottom: 11px;
+  }
+
+  .card-body {
+    font-size: 14px;
+    line-height: 1.74;
+    color: var(--text-mid);
+    font-weight: 400;
+  }
+
+  .card-body p { margin-bottom: 11px; }
+  .card-body p:last-child { margin-bottom: 0; }
+  .card-body strong { color: var(--text); font-weight: 600; }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+  }
+
+  .tag {
+    padding: 4px 10px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: var(--accent-lt);
+    color: var(--brand-mid);
+  }
+
+  /* Buttons */
+  .btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    border: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    letter-spacing: -0.1px;
+  }
+
+  .btn-m {
+    background: var(--brand);
+    color: #FAF3EA;
+    box-shadow: 0 2px 12px rgba(61,43,31,0.18);
+  }
+
+  .btn-m:hover:not(:disabled) { background: #2E1F15; }
+  .btn-m:active:not(:disabled) { transform: scale(0.98); }
+
+  .btn-e {
+    background: var(--eve);
+    color: #EDF4EC;
+    box-shadow: 0 2px 12px rgba(74,103,65,0.18);
+  }
+
+  .btn-e:hover:not(:disabled) { background: #3A5432; }
+  .btn-e:active:not(:disabled) { transform: scale(0.98); }
+
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Loader */
+  .loader {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 0;
+    gap: 14px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .loader.show { display: flex; }
+
+  .spinner {
+    width: 26px;
+    height: 26px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  .spinner-m { border-top-color: var(--brand); }
+  .spinner-e { border-top-color: var(--eve); }
+
+  /* Empty */
+  .empty {
+    background: var(--surface2);
+    border: 1.5px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 30px 20px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+
+  .empty-icon { font-size: 34px; margin-bottom: 10px; }
+  .empty-title { font-size: 15px; font-weight: 700; color: var(--brand); margin-bottom: 5px; }
+  .empty-text { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* Quiz */
+  .quiz-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 9px;
+  }
+
+  .q-counter { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+
+  .q-score {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: var(--eve-lt);
+    color: var(--eve);
+  }
+
+  .progress-track {
+    height: 3px;
+    background: var(--border);
+    border-radius: 3px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--eve);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+  }
+
+  .q-text {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.2px;
+    color: var(--brand);
+    margin-bottom: 18px;
+  }
+
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+
+  .opt {
+    padding: 13px 15px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--surface2);
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    text-align: left;
+    transition: all 0.15s ease;
+    line-height: 1.45;
+  }
+
+  .opt:hover:not(.done) {
+    border-color: var(--brand-lt);
+    background: var(--accent-lt);
+    color: var(--brand);
+  }
+
+  .opt.correct { border-color: #7BBD8E; background: #EAF5EE; color: #2E6643; font-weight: 600; }
+  .opt.wrong   { border-color: #E0A0A0; background: #FAEAEA; color: var(--danger); }
+  .opt.done    { cursor: default; }
+
+  .explain {
+    margin-top: 13px;
+    padding: 13px 15px;
+    border-radius: var(--radius-sm);
+    background: var(--surface2);
+    border-left: 3px solid var(--brand-lt);
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--text-mid);
+    display: none;
+  }
+
+  .explain.show { display: block; }
+
+  .btn-next {
+    width: 100%;
+    margin-top: 14px;
+    padding: 13px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: none;
+  }
+
+  .btn-next.show { display: block; }
+  .btn-next:hover { background: var(--bg2); border-color: var(--brand-lt); color: var(--brand); }
+
+  /* Result */
+  .result-wrap { text-align: center; padding: 32px 16px 24px; }
+  .result-icon  { font-size: 52px; margin-bottom: 12px; }
+  .result-title { font-size: 23px; font-weight: 800; letter-spacing: -0.5px; color: var(--brand); margin-bottom: 4px; }
+  .result-pct   { font-size: 14px; font-weight: 600; color: var(--eve); margin-bottom: 12px; }
+  .result-msg   { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 22px; }
+
+  /* Bottom nav */
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    padding-bottom: env(safe-area-inset-bottom);
+    z-index: 100;
+  }
+
+  .nav-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 11px 8px 9px;
+    border: none;
+    background: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.14s;
+    text-transform: uppercase;
+  }
+
+  .nav-btn svg { width: 20px; height: 20px; stroke-width: 1.8; margin-bottom: 1px; }
+  .nav-btn.on-m { color: var(--brand); }
+  .nav-btn.on-e { color: var(--eve); }
+
+  /* Sections */
+  .sect { display: none; }
+  .sect.on { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="header-top">
+      <div class="wordmark">FoUI Læring</div>
+      <div class="time-chip" id="timeChip">☀️ Morgen</div>
+    </div>
+    <div class="header-title" id="headerTitle">God morgen</div>
+    <div class="header-sub" id="headerSub">Hva vil du lære i dag?</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active-m" id="tabM" onclick="setMode('morning')">☀️ Morgenlektyre</button>
+    <button class="tab" id="tabE" onclick="setMode('evening')">🌿 Kveldquiz</button>
+  </div>
+
+  <div class="pills" id="pillBox">
+    <div class="pill on-m" data-t="industri"   onclick="togglePill(this)">🏭 Industri</div>
+    <div class="pill on-m" data-t="bygg"       onclick="togglePill(this)">🏗️ Bygg</div>
+    <div class="pill on-m" data-t="fjernvarme" onclick="togglePill(this)">🔥 Fjernvarme</div>
+    <div class="pill on-m" data-t="fleks"      onclick="togglePill(this)">⚡ Fleksibilitet</div>
+  </div>
+
+  <div class="scroll">
+    <!-- Morning -->
+    <div class="sect on" id="sectM">
+      <div id="mContent">
+        <div class="empty" style="animation:fadeUp .4s ease both">
+          <div class="empty-icon">📖</div>
+          <div class="empty-title">Klar for dagens lektyre?</div>
+          <div class="empty-text">Velg temaer, trykk generer og få faglig oppdatering med nøkkelkunnskap og ferske nyheter.</div>
+        </div>
+      </div>
+      <div class="loader" id="loaderM"><div class="spinner spinner-m"></div><span>Henter kunnskap og nyheter…</span></div>
+      <button class="btn btn-m" id="btnM" onclick="genMorning()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        Generer dagens lektyre
+      </button>
+    </div>
+
+    <!-- Evening -->
+    <div class="sect" id="sectE">
+      <div id="eContent">
+        <div class="empty" style="animation:fadeUp .4s ease both">
+          <div class="empty-icon">🧠</div>
+          <div class="empty-title">Klar for kveldquizen?</div>
+          <div class="empty-text">5 spørsmål tilpasset dine temaer — fra grunnleggende fagkunnskap til aktuelt 2024–2025.</div>
+        </div>
+      </div>
+      <div class="loader" id="loaderE"><div class="spinner spinner-e"></div><span>Lager spørsmål…</span></div>
+      <button class="btn btn-e" id="btnE" onclick="genQuiz()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+        Start kveldquiz
+      </button>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom-bar">
+  <button class="nav-btn on-m" id="navM" onclick="setMode('morning')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    Lektyre
+  </button>
+  <button class="nav-btn" id="navE" onclick="setMode('evening')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+    Quiz
+  </button>
+</nav>
+
+<script>
+  let mode = 'morning';
+  let quiz = null, qIdx = 0, score = 0, answered = false;
+
+  const hr = new Date().getHours();
+  const chip  = document.getElementById('timeChip');
+  const htitle = document.getElementById('headerTitle');
+  const hsub   = document.getElementById('headerSub');
+
+  if (hr >= 17 || hr < 5) {
+    chip.textContent = '🌙 Kveld'; htitle.textContent = 'God kveld'; hsub.textContent = 'Test dagens kunnskap';
+    setMode('evening');
+  } else if (hr >= 12) {
+    chip.textContent = '🌤 Ettermiddag'; htitle.textContent = 'God ettermiddag';
+  }
+
+  function setMode(m) {
+    mode = m;
+    document.getElementById('sectM').classList.toggle('on', m === 'morning');
+    document.getElementById('sectE').classList.toggle('on', m === 'evening');
+    document.getElementById('tabM').className = 'tab' + (m === 'morning' ? ' active-m' : '');
+    document.getElementById('tabE').className = 'tab' + (m === 'evening' ? ' active-e' : '');
+    document.getElementById('navM').className  = 'nav-btn' + (m === 'morning' ? ' on-m' : '');
+    document.getElementById('navE').className  = 'nav-btn' + (m === 'evening' ? ' on-e' : '');
+
+    document.querySelectorAll('.pill').forEach(p => {
+      const isOn = p.classList.contains('on-m') || p.classList.contains('on-e');
+      p.classList.remove('on-m','on-e');
+      if (isOn) p.classList.add(m === 'morning' ? 'on-m' : 'on-e');
+    });
+  }
+
+  function togglePill(el) {
+    const cls = mode === 'morning' ? 'on-m' : 'on-e';
+    if (el.classList.contains(cls)) { el.classList.remove(cls); }
+    else { el.classList.add(cls); }
+  }
+
+  function activeTopics() {
+    return [...document.querySelectorAll('.pill.on-m, .pill.on-e')].map(p => p.dataset.t);
+  }
+
+  const topicNames = {
+    industri:  'FoUI innen prosessindustri og industri',
+    bygg:      'FoUI innen bygg og anlegg',
+    fjernvarme:'fjernvarme og termisk energi',
+    fleks:     'energifleksibilitet og demand response'
+  };
+
+  async function claude(system, prompt) {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const d = await r.json();
+    return d.content?.[0]?.text || '';
+  }
+
+  async function genMorning() {
+    const topics = activeTopics();
+    if (!topics.length) { alert('Velg minst ett tema'); return; }
+    const btn = document.getElementById('btnM');
+    btn.disabled = true;
+    document.getElementById('loaderM').classList.add('show');
+    document.getElementById('mContent').innerHTML = '';
+
+    const ts = topics.map(t => topicNames[t]).join(', ');
+    const dato = new Date().toLocaleDateString('nb-NO', { weekday:'long', day:'numeric', month:'long' });
+    const sys = 'Du er faglig rådgiver innen FoUI i norsk energi- og industrisektor. Svar kun med gyldig JSON.';
+    const prompt = `Lag morgenlektyre for ${dato} om: ${ts}.
+JSON: {"title":"…","teaser":"én setning","ingress":"2–3 setninger","sections":[{"heading":"Grunnleggende","text":"2–3 avsnitt"},{"heading":"Aktuelt 2024–2025","text":"1–2 avsnitt nyheter/trender"},{"heading":"FoUI-perspektiv","text":"1 avsnitt om prosjekter/virkemidler"}],"concepts":["x","x","x","x"]}
+Kun JSON.`;
+
+    try {
+      const raw = await claude(sys, prompt);
+      const d = JSON.parse(raw.replace(/```json|```/g,'').trim());
+      let html = `<div class="card"><div class="eyebrow">${dato}</div><div class="card-title">${d.title}</div><div class="card-body"><p><em>${d.teaser}</em></p><p>${d.ingress}</p></div></div>`;
+      d.sections.forEach(s => {
+        html += `<div class="card"><div class="eyebrow">${s.heading}</div><div class="card-body">${s.text.split('\n').filter(Boolean).map(p=>`<p>${p}</p>`).join('')}</div></div>`;
+      });
+      if (d.concepts?.length) {
+        html += `<div class="card"><div class="eyebrow">Nøkkelbegreper</div><div class="tags">${d.concepts.map(c=>`<span class="tag">${c}</span>`).join('')}</div></div>`;
+      }
+      document.getElementById('mContent').innerHTML = html;
+      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M1 4v6h6"/><path d="M23 20v-6h-6"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg> Nytt lektyre`;
+    } catch {
+      document.getElementById('mContent').innerHTML = `<div class="empty"><div class="empty-title">Noe gikk galt</div><div class="empty-text">Prøv igjen om et øyeblikk.</div></div>`;
+    }
+    document.getElementById('loaderM').classList.remove('show');
+    btn.disabled = false;
+  }
+
+  async function genQuiz() {
+    const topics = activeTopics();
+    if (!topics.length) { alert('Velg minst ett tema'); return; }
+    const btn = document.getElementById('btnE');
+    btn.disabled = true;
+    document.getElementById('loaderE').classList.add('show');
+    document.getElementById('eContent').innerHTML = '';
+    quiz = null; qIdx = 0; score = 0; answered = false;
+
+    const ts = topics.map(t => topicNames[t]).join(', ');
+    const sys = 'Du lager faglige quiz-spørsmål om FoUI i norsk energi- og industrisektor. Kun gyldig JSON.';
+    const prompt = `Lag 5 quiz-spørsmål om: ${ts}. 2 grunnleggende, 2 anvendt, 1 nyhet 2024–2025.
+JSON: {"questions":[{"question":"…","options":["A","B","C","D"],"correct":0,"explanation":"2–3 setninger"}]}
+Kun JSON.`;
+
+    try {
+      const raw = await claude(sys, prompt);
+      quiz = JSON.parse(raw.replace(/```json|```/g,'').trim());
+      document.getElementById('loaderE').classList.remove('show');
+      btn.disabled = false;
+      renderQ();
+    } catch {
+      document.getElementById('eContent').innerHTML = `<div class="empty"><div class="empty-title">Noe gikk galt</div><div class="empty-text">Prøv igjen.</div></div>`;
+      document.getElementById('loaderE').classList.remove('show');
+      btn.disabled = false;
+    }
+  }
+
+  function renderQ() {
+    document.getElementById('btnE').style.display = 'none';
+    if (!quiz || qIdx >= quiz.questions.length) { showResult(); return; }
+    const q = quiz.questions[qIdx];
+    const pct = (qIdx / quiz.questions.length) * 100;
+    answered = false;
+    document.getElementById('eContent').innerHTML = `
+      <div class="card" style="animation:fadeUp .35s ease both">
+        <div class="quiz-meta"><span class="q-counter">Spørsmål ${qIdx+1} av ${quiz.questions.length}</span><span class="q-score">✓ ${score} riktige</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <div class="q-text">${q.question}</div>
+        <div class="opts">${q.options.map((o,i)=>`<button class="opt" onclick="pick(${i})" id="o${i}">${o}</button>`).join('')}</div>
+        <div class="explain" id="expl">💡 ${q.explanation}</div>
+        <button class="btn-next" id="btnNext" onclick="nextQ()">${qIdx+1 < quiz.questions.length ? 'Neste spørsmål →' : 'Se resultat →'}</button>
+      </div>`;
+  }
+
+  function pick(i) {
+    if (answered) return;
+    answered = true;
+    const q = quiz.questions[qIdx];
+    document.querySelectorAll('.opt').forEach((o,j) => {
+      o.classList.add('done');
+      if (j === q.correct) o.classList.add('correct');
+      else if (j === i && i !== q.correct) o.classList.add('wrong');
+    });
+    if (i === q.correct) score++;
+    document.getElementById('expl').classList.add('show');
+    document.getElementById('btnNext').classList.add('show');
+  }
+
+  function nextQ() { qIdx++; renderQ(); }
+
+  function showResult() {
+    const tot = quiz.questions.length;
+    const pct = Math.round((score/tot)*100);
+    let icon, msg;
+    if (pct===100)    { icon='🏆'; msg='Perfekt! Du mestrer disse temaene svært godt.'; }
+    else if (pct>=80) { icon='🎯'; msg='Utmerket! Du har solid grep om fagstoffet.'; }
+    else if (pct>=60) { icon='📈'; msg='Bra innsats. Noen temaer fortjener litt mer oppmerksomhet.'; }
+    else              { icon='📚'; msg='Les morgenlektyret i morgen og ta quizen på nytt!'; }
+    document.getElementById('eContent').innerHTML = `
+      <div class="card result-wrap" style="animation:fadeUp .4s ease both">
+        <div class="result-icon">${icon}</div>
+        <div class="result-title">${score} av ${tot} riktige</div>
+        <div class="result-pct">${pct}% korrekt</div>
+        <div class="result-msg">${msg}</div>
+      </div>`;
+    const btn = document.getElementById('btnE');
+    btn.style.display = '';
+    btn.disabled = false;
+    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> Ny quiz`;
+  }
+</script>
+</body>
+</html>
